@@ -1,0 +1,11 @@
+name,city,poi_type,latitude,longitude,source
+Bandra_Station,Mumbai,TRANSIT,19.0546,72.8400,osm
+Lilavati_Hospital,Mumbai,HOSPITAL,19.0515,72.8268,osm
+Shivajinagar_Station,Pune,TRANSIT,18.5315,73.8507,osm
+Ruby_Hall_Clinic,Pune,HOSPITAL,18.5308,73.8789,osm
+KR_Puram_Station,Bengaluru,TRANSIT,13.0088,77.6951,osm
+Manipal_Hospital_BLR,Bengaluru,HOSPITAL,12.9552,77.6494,osm
+HITEC_City_Metro,Hyderabad,TRANSIT,17.4499,78.3793,osm
+Apollo_Hospital_HYD,Hyderabad,HOSPITAL,17.4122,78.4080,osm
+Saket_Metro,Delhi NCR,TRANSIT,28.5245,77.2066,osm
+Fortis_Gurgaon,Delhi NCR,HOSPITAL,28.4362,77.0438,osm

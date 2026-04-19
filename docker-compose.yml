@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgis/postgis:15-3.4
+    container_name: fincorp-postgres
+    environment:
+      POSTGRES_USER: fincorp
+      POSTGRES_PASSWORD: fincorp
+      POSTGRES_DB: fincorp
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fincorp -d fincorp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: fincorp-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  celery-worker:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile
+    container_name: fincorp-celery-worker
+    command: celery -A fincorp_engine.workers.celery_app.celery_app worker --loglevel=INFO --queues=fincorp_batch
+    environment:
+      FINCORP_DATABASE_URL: postgresql+asyncpg://fincorp:fincorp@postgres:5432/fincorp
+      FINCORP_SYNC_DATABASE_URL: postgresql+psycopg://fincorp:fincorp@postgres:5432/fincorp
+      FINCORP_REDIS_URL: redis://redis:6379/0
+      FINCORP_CELERY_BROKER_URL: redis://redis:6379/0
+      FINCORP_CELERY_RESULT_BACKEND: redis://redis:6379/0
+      FINCORP_BATCH_QUEUE_NAME: fincorp_batch
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
